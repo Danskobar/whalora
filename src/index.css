@@ -1,0 +1,103 @@
+@import "tailwindcss";
+@import "@fontsource/space-grotesk/500.css";
+@import "@fontsource/space-grotesk/600.css";
+@import "@fontsource/space-grotesk/700.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+
+@theme {
+  --font-display: "Space Grotesk", ui-sans-serif, sans-serif;
+  --font-body: "Inter", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-void: #050505;
+  --color-surface: #0a0a0a;
+  --color-panel: #0d0d0d;
+  --color-elevated: #141414;
+  --color-elevated-2: #1a1a1a;
+  --color-hairline: #232323;
+  --color-hairline-soft: #1c1c1c;
+
+  --color-platinum: #ededeb;
+  --color-silver: #b8b8b4;
+  --color-graphite: #7a7a76;
+  --color-graphite-dim: #55554f;
+
+  --color-signal-success: #6fcf97;
+  --color-signal-success-dim: #2b3d33;
+  --color-signal-warning: #e8b34d;
+  --color-signal-warning-dim: #3d3423;
+  --color-signal-danger: #e07a6b;
+  --color-signal-danger-dim: #3d2925;
+  --color-signal-info: #7fa8c9;
+}
+
+html, body, #root {
+  height: 100%;
+  background: var(--color-void);
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-platinum);
+  -webkit-font-smoothing: antialiased;
+  background-image:
+    radial-gradient(ellipse 900px 500px at 15% -10%, rgba(184,184,180,0.05), transparent 60%),
+    radial-gradient(ellipse 700px 500px at 100% 0%, rgba(127,168,201,0.04), transparent 55%);
+  background-attachment: fixed;
+}
+
+::selection {
+  background: rgba(237,237,235,0.15);
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #232323; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #2e2e2e; }
+
+@keyframes sonar-ping {
+  0% { transform: scale(0.6); opacity: 0.55; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+.animate-sonar { animation: sonar-ping 2.4s cubic-bezier(0.2,0.6,0.35,1) infinite; }
+
+@keyframes rise-fade {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-rise { animation: rise-fade 0.35s ease-out both; }
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.animate-pulse-dot { animation: pulse-dot 1.8s ease-in-out infinite; }
+
+.grid-texture {
+  background-image:
+    linear-gradient(to right, rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.input {
+  width: 100%;
+  border-radius: 0.5rem;
+  border: 1px solid var(--color-hairline);
+  background: var(--color-elevated);
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  color: var(--color-platinum);
+}
+.input:focus {
+  outline: none;
+  border-color: var(--color-graphite-dim);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-sonar, .animate-rise, .animate-pulse-dot { animation: none !important; }
+}
